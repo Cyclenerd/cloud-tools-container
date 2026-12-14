@@ -142,6 +142,7 @@ RUN uname -m && \
 # https://github.com/hashicorp/vault/issues/10924
 	setcap -r "/usr/bin/vault" && \
 # Ansible (https://docs.ansible.com/ansible/latest/installation_guide/intro_installation.html#installing-and-upgrading-ansible-with-pip)
+	pip3 install --ignore-installed cryptography pyopenssl && \
 	pip3 install ansible      && \
 	pip3 install ansible-core && \
 	pip3 install ansible-lint && \

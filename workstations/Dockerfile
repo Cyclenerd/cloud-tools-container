@@ -105,6 +105,9 @@ RUN uname -m && \
 # Add Hashicorp repository
 	curl -fsSL "https://apt.releases.hashicorp.com/gpg" | gpg --dearmor -o "/usr/share/keyrings/releases-hashicorp.gpg" && \
 	echo "deb [signed-by=/usr/share/keyrings/releases-hashicorp.gpg] https://apt.releases.hashicorp.com $(lsb_release -cs) main" | tee -a "/etc/apt/sources.list.d/releases-hashicorp.list" && \
+# Add Helm repository
+	curl -fsSL "https://packages.buildkite.com/helm-linux/helm-debian/gpgkey" | gpg --dearmor -o "/usr/share/keyrings/helm.gpg" && \
+	echo "deb [signed-by=/usr/share/keyrings/helm.gpg] https://packages.buildkite.com/helm-linux/helm-debian/any/ any main" | tee -a "/etc/apt/sources.list.d/helm-stable-debian.list" && \
 # Install tools
 	apt-get update -yq && \
 	apt-get install -yqq \
@@ -115,12 +118,12 @@ RUN uname -m && \
 		vault && \
 # Install Google Cloud CLI without Anthos
 	apt-get install -yqq --no-install-recommends \
-		google-cloud-cli \
-		google-cloud-sdk-gke-gcloud-auth-plugin && \
+		google-cloud-cli && \
 # Fix "vault: Operation not permitted" error
 # https://github.com/hashicorp/vault/issues/10924
 	setcap -r "/usr/bin/vault" && \
 # Ansible (https://docs.ansible.com/ansible/latest/installation_guide/intro_installation.html#installing-and-upgrading-ansible-with-pip)
+	pip3 install --ignore-installed cryptography pyopenssl && \
 	pip3 install ansible      && \
 	pip3 install ansible-core && \
 	pip3 install ansible-lint && \
